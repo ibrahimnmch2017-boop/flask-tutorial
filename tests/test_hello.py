@@ -22,3 +22,10 @@ def test_square_invalid_string(client):
     assert response.status_code == 400
     json_data = response.get_json()
     assert "error" in json_data
+
+def test_cube_valid(client):
+    """Test that 3 cubed returns 27."""
+    response = client.get("/api/cube?number=3")
+    assert response.status_code == 200
+    json_data = response.get_json()
+    assert json_data["cube"] == 27

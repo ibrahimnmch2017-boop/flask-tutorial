@@ -23,3 +23,17 @@ def square():
         return jsonify(error="Value must be a valid integer"), 400
 
     return jsonify(number=number, square=number**2), 200
+
+@app.route("/api/cube")
+def cube():
+    number_str = request.args.get("number")
+
+    if not number_str:
+        return jsonify(error="Query parameter 'number' is required"), 400
+
+    try:
+        number = int(number_str)
+    except ValueError:
+        return jsonify(error="Value must be a valid integer"), 400
+
+    return jsonify(number=number, cube=number**3), 200
