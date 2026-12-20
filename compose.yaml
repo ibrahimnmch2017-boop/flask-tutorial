@@ -1,0 +1,8 @@
+services: 
+ mystudy: 
+  build: .
+  image: testing
+  ports: 
+   - "5000:8000"
+  env_file: .env
+  container_name: flask-env
