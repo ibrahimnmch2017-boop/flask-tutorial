@@ -22,7 +22,7 @@ def square():
     except ValueError:
         return jsonify(error="Value must be a valid integer"), 400
 
-    return jsonify(number=number, square=number**3), 200
+    return jsonify(number=number, square=number**2), 200
 
 @app.route("/api/cube")
 def cube():
@@ -36,4 +36,4 @@ def cube():
     except ValueError:
         return jsonify(error="Value must be a valid integer"), 400
 
-    return jsonify(number=number, cube=number**2), 200
+    return jsonify(number=number, cube=number**3), 200
