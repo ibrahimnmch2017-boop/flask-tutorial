@@ -36,4 +36,4 @@ def cube():
     except ValueError:
         return jsonify(error="Value must be a valid integer"), 400
 
-    return jsonify(number=number, cube=number**3), 200
+    return jsonify(number=number, cube=number**2), 200
